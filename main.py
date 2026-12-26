@@ -1,19 +1,26 @@
 """One-line recipe for the perfect pancakes; writes entry.txt."""
+
 import os
 
-LINE = "Whisk 2 cups flour, 2 tbsp sugar, 1 tbsp baking powder, 1.5 cups milk, 1 egg and melted butter; rest 10 min, ladle onto medium pan, flip when bubbles pop and edges set — don't press."
+TEXT = (
+    "Whisk 2 cups flour, 2 tbsp sugar, 1 tbsp baking powder and salt with "
+    "1.5 cups milk, 1 egg and melted butter, rest 10 minutes, fry on medium "
+    "until bubbles pop, flip once, never press them down."
+)
 
-def main():
+
+def main() -> None:
     try:
         os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(LINE)
+        target = "/output/entry.txt"
+        with open(target, "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
     except OSError:
         os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as f:
-            f.write(LINE)
-    print(len(LINE))
+        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
+    print(len(TEXT))
+
 
 if __name__ == "__main__":
     main()
